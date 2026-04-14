@@ -56,12 +56,12 @@ export function ChatSection({
 }: Props) {
   const flatListRef = useRef<FlatList<Message>>(null);
 
-  // Visible messages exclude system and tool
+  // 展示列表中不包含 system、tool 角色消息
   const visibleMessages = messages.filter(
     (m) => m.role !== 'system' && m.role !== 'tool'
   );
 
-  // Scroll to bottom when messages change
+  // 消息变化时滚动到底部
   useEffect(() => {
     if (visibleMessages.length > 0) {
       setTimeout(() => {
@@ -78,7 +78,7 @@ export function ChatSection({
 
   return (
     <View style={styles.container}>
-      {/* Header */}
+      {/* 顶部栏 */}
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <View style={styles.statusDot} />
@@ -89,7 +89,7 @@ export function ChatSection({
         </Text>
       </View>
 
-      {/* Messages */}
+      {/* 消息列表 */}
       <FlatList
         ref={flatListRef}
         data={visibleMessages}
@@ -104,7 +104,7 @@ export function ChatSection({
         }}
       />
 
-      {/* Input */}
+      {/* 输入区 */}
       <ChatInput
         onSend={onSend}
         onStartVoice={onStartVoice}

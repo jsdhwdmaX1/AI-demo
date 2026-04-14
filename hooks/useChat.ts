@@ -26,10 +26,10 @@ export function useChat() {
   const [isRecording, setIsRecording] = useState(false);
   const [pendingImage, setPendingImage] = useState<string | null>(null);
 
-  // Execute a tool call locally and return the result string
+  // 在本地执行工具调用并返回结果字符串
   const executeTool = useCallback((toolCall: ToolCall): string => {
     const { name, arguments: argsStr } = toolCall.function;
-    // Get latest form state directly from the store
+    // 直接从 store 读取最新表单状态
     const store = useFormStore.getState();
     try {
       const args = JSON.parse(argsStr || '{}');
@@ -67,7 +67,7 @@ export function useChat() {
   }, []);
 
   /**
-   * Core: send a message and run the AI stream loop (handles tool calls automatically)
+   * 核心：发送消息并运行 AI 流式循环（自动处理工具调用）
    */
   const sendMessage = useCallback(
     async (text: string, imageBase64?: string | null) => {
@@ -75,7 +75,7 @@ export function useChat() {
       setIsStreaming(true);
       setPendingImage(null);
 
-      // Build user message content
+      // 构建用户消息内容
       const userContent: Message['content'] = imageBase64
         ? [
             { type: 'text', text: text.trim() },
@@ -90,12 +90,12 @@ export function useChat() {
         imageUri: imageBase64 ? `data:image/jpeg;base64,${imageBase64}` : undefined,
       };
 
-      // We maintain a local mutable copy to avoid React async state issues
-      // Compute directly (don't rely on setState updater timing)
+      // 使用本地可变副本，避免 React 异步状态问题
+      // 直接计算，不依赖 setState 更新函数的时序
       let localMessages: Message[] = [...messages, userMsg];
       setMessages(localMessages);
 
-      // ----- Tool-call aware streaming loop -----
+      // ----- 支持工具调用的流式循环 -----
       let continueLoop = true;
       while (continueLoop) {
         continueLoop = false;
@@ -105,7 +105,7 @@ export function useChat() {
         localMessages = [...localMessages, aiPlaceholder];
         setMessages([...localMessages]);
 
-        // Messages sent to API: system + all except the empty placeholder
+        // 发给 API 的消息：系统消息 + 除空占位外的全部消息
         const apiMessages = [
           SYSTEM_MESSAGE,
           ...localMessages.filter((m) => m.id !== aiMsgId),
@@ -117,7 +117,7 @@ export function useChat() {
         await new Promise<void>((resolve) => {
           streamChat(apiMessages, AI_TOOLS, {
             onToken: (token) => {
-              // Update the placeholder message with the new token
+              // 用新 token 更新占位消息
               localMessages = localMessages.map((m) =>
                 m.id === aiMsgId
                   ? { ...m, content: (m.content as string) + token }
@@ -147,12 +147,12 @@ export function useChat() {
         }
 
         if (pendingToolCalls.length > 0) {
-          // Attach tool_calls to the assistant message
+          // 将 tool_calls 挂到助手消息上
           localMessages = localMessages.map((m) =>
             m.id === aiMsgId ? { ...m, tool_calls: pendingToolCalls } : m
           );
 
-          // Execute each tool and append results
+          // 逐个执行工具并追加结果消息
           for (const tc of pendingToolCalls) {
             const resultStr = executeTool(tc);
             const toolMsg: Message = {
@@ -165,7 +165,7 @@ export function useChat() {
           }
 
           setMessages([...localMessages]);
-          // Continue loop: send another request with tool results
+          // 继续循环：带上工具结果再请求一次
           continueLoop = true;
         }
       }
@@ -175,7 +175,7 @@ export function useChat() {
     [isStreaming, messages, executeTool]
   );
 
-  // ---- Voice recording ----
+  // ---- 语音录制 ----
   const startVoice = useCallback(async () => {
     if (isRecording) return;
     try {

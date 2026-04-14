@@ -39,7 +39,7 @@ export function ChatInput({
 
   const hasText = inputText.trim().length > 0;
 
-  // Pulsing animation when recording
+  // 录音时的脉冲动画
   useEffect(() => {
     if (isRecording) {
       const anim = Animated.loop(
@@ -59,7 +59,7 @@ export function ChatInput({
     const text = inputText.trim();
     if (!text && !pendingImage) return;
     if (isStreaming) return;
-    // When image-only: use a descriptive prompt; AI will acknowledge the image
+    // 仅选图未输入文字时：用描述性提示语，便于 AI 理解并分析图片
     const sendText = text || (pendingImage ? '请描述并分析这张图片中的内容' : '');
     onSend(sendText, pendingImage);
     setInputText('');
@@ -97,7 +97,7 @@ export function ChatInput({
 
   return (
     <View style={styles.container}>
-      {/* Image preview strip */}
+      {/* 图片预览条 */}
       {pendingImage && (
         <View style={styles.imagePreviewRow}>
           <Image
@@ -111,7 +111,7 @@ export function ChatInput({
         </View>
       )}
 
-      {/* Input row */}
+      {/* 输入行 */}
       <View style={styles.inputRow}>
         <TextInput
           style={styles.textInput}
@@ -125,10 +125,10 @@ export function ChatInput({
           onSubmitEditing={hasText ? handleSend : undefined}
         />
 
-        {/* Right-side actions */}
+        {/* 右侧操作区 */}
         <View style={styles.actions}>
           {hasText || pendingImage ? (
-            // Send button
+            // 发送按钮
             <TouchableOpacity
               style={[styles.sendBtn, isStreaming && styles.sendBtnDisabled]}
               onPress={handleSend}
@@ -142,7 +142,7 @@ export function ChatInput({
               )}
             </TouchableOpacity>
           ) : (
-            // Voice + Image icons
+            // 语音与图片图标
             <>
               <Animated.View style={{ transform: [{ scale: recordingPulse }] }}>
                 <TouchableOpacity

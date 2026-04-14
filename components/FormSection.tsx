@@ -53,7 +53,7 @@ export function FormSection() {
 
   return (
     <View style={styles.container}>
-      {/* Header */}
+      {/* 顶部栏 */}
       <View style={styles.header}>
         <View style={styles.headerIconWrap}>
           <Ionicons name="person-circle-outline" size={22} color="#4A90E2" />
@@ -64,7 +64,7 @@ export function FormSection() {
         </View>
       </View>
 
-      {/* Form card */}
+      {/* 表单卡片 */}
       <View style={styles.card}>
         <FieldRow
           icon="person-outline"

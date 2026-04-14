@@ -54,7 +54,7 @@ function StreamingCursor({ visible }: { visible: boolean }) {
 
 export function MessageBubble({ message, isStreaming }: Props) {
   const isUser = message.role === 'user';
-  // Hide system and tool messages from the UI
+  // 界面不展示 system、tool 消息
   if (message.role === 'system' || message.role === 'tool') return null;
 
   const text = getTextContent(message.content);
@@ -66,7 +66,7 @@ export function MessageBubble({ message, isStreaming }: Props) {
 
   return (
     <View style={[styles.row, isUser ? styles.rowUser : styles.rowAI]}>
-      {/* AI avatar */}
+      {/* AI 头像 */}
       {!isUser && (
         <View style={styles.avatar}>
           <Text style={styles.avatarText}>AI</Text>
@@ -74,7 +74,7 @@ export function MessageBubble({ message, isStreaming }: Props) {
       )}
 
       <View style={[styles.bubble, isUser ? styles.bubbleUser : styles.bubbleAI]}>
-        {/* Image preview in user message */}
+        {/* 用户消息中的图片预览 */}
         {imageUri && (
           <Image
             source={{ uri: imageUri }}
@@ -83,7 +83,7 @@ export function MessageBubble({ message, isStreaming }: Props) {
           />
         )}
 
-        {/* Text content */}
+        {/* 文字内容 */}
         {(text.length > 0 || (isEmpty && isStreaming)) && (
           <View style={styles.textRow}>
             <Text style={[styles.messageText, isUser ? styles.textUser : styles.textAI]}>
@@ -93,7 +93,7 @@ export function MessageBubble({ message, isStreaming }: Props) {
           </View>
         )}
 
-        {/* Streaming placeholder */}
+        {/* 流式输出占位（尚无文字时） */}
         {isEmpty && isStreaming && (
           <View style={styles.textRow}>
             <StreamingCursor visible />
